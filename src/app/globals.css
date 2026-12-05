@@ -148,6 +148,25 @@ body {
   background-position: var(--gutter) 0;
 }
 
+/* Translate is in the SVG's user units: one 56-unit gap between strata. */
+.scroll-cue-strata {
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent),
+    linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-composite: intersect;
+}
+.scroll-cue-strata g {
+  animation: strata-flow 1.8s linear infinite;
+}
+@keyframes strata-flow {
+  to { transform: translateY(56px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-strata g {
+    animation: none;
+  }
+}
+
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }

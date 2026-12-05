@@ -7,6 +7,18 @@ export const site = {
   icp: "",
 };
 
+export const contactCard = {
+  name: "Haven",
+  title: "Founder · CEO",
+  email: site.email,
+  web: "sandsend.ai",
+  image: "/haven-card.png",
+  wechat: "/brand/haven-wechat.svg",
+};
+
+export const mailto = (subject: string, body: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
 export const ticker = [
   "Forward Deployed Engineering",
   "Ontology Modeling",

@@ -130,6 +130,26 @@ export function Practices() {
             <p className="text-[15px] leading-[1.9] text-paper/60">{practicesIntro.lede}</p>
           </Reveal>
         </div>
+
+        <Reveal delay={0.2} className="mt-14 md:mt-20">
+          <div className="label flex items-center gap-3 text-[10px] text-paper/40">{practicesIntro.phasesLabel}</div>
+          <ol className="mt-5 grid grid-cols-1 border-t border-paper/10 md:grid-cols-3">
+            {practicesIntro.phases.map((ph, i) => (
+              <li
+                key={ph.k}
+                className={`relative flex flex-col gap-2 py-5 md:px-6 md:first:pl-0 ${i > 0 ? "border-t border-paper/10 md:border-l md:border-t-0" : ""}`}
+              >
+                <span className={`absolute top-[-3px] hidden h-[5px] w-[5px] rounded-full bg-gold md:block ${i > 0 ? "left-6" : "left-0"}`} />
+                <div className="flex items-baseline gap-3">
+                  <span className="label text-[10px] text-gold">{ph.k}</span>
+                  <span className="text-[18px] font-medium tracking-tight">{ph.name}</span>
+                  <span className="label ml-auto rounded-full border border-gold/30 px-2.5 py-1 text-[10px] text-gold-soft">{ph.dur}</span>
+                </div>
+                <p className="text-[13px] leading-relaxed text-paper/50">{ph.d}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
 
       {desktop ? (

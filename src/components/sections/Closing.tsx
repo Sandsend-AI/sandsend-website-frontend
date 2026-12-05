@@ -1,16 +1,14 @@
 "use client";
 
+import { useContactCard } from "@/components/contact/ContactCard";
 import { CtaButton } from "@/components/fx/Magnetic";
 import { LineReveal, Reveal } from "@/components/fx/Reveal";
 import { SandParticles } from "@/components/fx/SandParticles";
 import { useContent } from "@/content/ContentProvider";
-import { site } from "@/content/site";
 
 export function Closing() {
-  const { closing } = useContent();
-  const subject = encodeURIComponent(closing.mailSubject);
-  const body = encodeURIComponent(closing.mailBody);
-  const mailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
+  const { closing, ui } = useContent();
+  const openCard = useContactCard();
 
   return (
     <section id="contact" className="relative min-h-[100svh] overflow-hidden bg-ink-deep">
@@ -30,9 +28,9 @@ export function Closing() {
           <h2 className="mt-6 text-[clamp(34px,5vw,80px)] font-medium leading-[1.12] tracking-[-0.035em] md:mt-8 en:text-[clamp(32px,4.2vw,64px)] en:leading-[1.08]">
             <LineReveal
               lines={[
-                ...closing.questionLines,
+                ...closing.titleLines,
                 <span key="accent" className="text-gold">
-                  {closing.questionAccent}
+                  {closing.titleAccent}
                 </span>,
               ]}
             />
@@ -41,13 +39,9 @@ export function Closing() {
             <p className="mt-6 max-w-lg text-[15px] leading-[1.9] text-paper/60 md:mt-8 md:text-base">{closing.lede}</p>
           </Reveal>
           <Reveal delay={0.3} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 md:mt-10">
-            <CtaButton href={mailto} cursor="Write">
-              {closing.cta}
+            <CtaButton onClick={openCard} cursor="Begin">
+              {ui.cta}
             </CtaButton>
-            <a href={`mailto:${site.email}`} className="group font-mono text-[14px] text-paper/70 transition-colors hover:text-gold">
-              {site.email}
-              <span className="mt-1 block h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
-            </a>
           </Reveal>
         </div>
       </div>

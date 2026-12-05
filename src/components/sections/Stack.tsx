@@ -1,16 +1,29 @@
 "use client";
 
-import { motion, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { DunePattern } from "@/components/brand/DunePattern";
 import { Reveal } from "@/components/fx/Reveal";
 import { useContent } from "@/content/ContentProvider";
 
+const CYCLE_MS = 3600;
+
 export function Stack() {
   const { practices, stack } = useContent();
   const ref = useRef<HTMLElement>(null);
-  const [practice, setPractice] = useState<string | null>(null);
+  const [practice, setPractice] = useState(practices[0].id);
   const [hover, setHover] = useState<number | null>(null);
+  const [held, setHeld] = useState(false);
+  const inView = useInView(ref, { amount: 0.4 });
+  const playing = inView && !held && hover === null;
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => {
+      setPractice((v) => practices[(practices.findIndex((p) => p.id === v) + 1) % practices.length].id);
+    }, CYCLE_MS);
+    return () => clearTimeout(t);
+  }, [practice, playing, practices]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const factor = useMotionValue(1);
   useEffect(() => {
@@ -20,20 +33,17 @@ export function Stack() {
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, [factor]);
-  const spread = useTransform(scrollYProgress, [0.15, 0.55], [14, 62]);
+  const spread = useTransform(scrollYProgress, [0.15, 0.5], [14, 46]);
   const gap = useTransform(() => spread.get() * factor.get());
   const spin = useTransform(scrollYProgress, [0, 1], [-52, -38]);
 
-  const lit = new Set<number>(
-    hover !== null ? [hover] : practice ? practices.find((p) => p.id === practice)!.layers : [],
-  );
-  const anyLit = lit.size > 0;
+  const lit = new Set<number>(hover !== null ? [hover] : practices.find((p) => p.id === practice)!.layers);
 
   return (
-    <section id="stack" ref={ref} className="relative overflow-hidden bg-ink py-28 md:py-40">
+    <section id="stack" ref={ref} className="relative flex flex-col justify-center overflow-hidden bg-ink py-20 md:py-24 lg:min-h-svh">
       <DunePattern tone="dark" className="opacity-30" />
-      <div className="wrap relative grid grid-cols-12 gap-x-8 gap-y-16">
-        <div className="col-span-12 lg:col-span-5">
+      <div className="wrap relative grid grid-cols-12 items-center gap-x-8 gap-y-12">
+        <div className="col-span-12 lg:col-span-6">
           <Reveal>
             <div className="label flex items-center gap-3 text-paper/50">
               <span className="h-px w-8 bg-gold" />
@@ -41,33 +51,49 @@ export function Stack() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="h-section text-balance mt-8">{stack.title}</h2>
+            <h2 className="text-balance mt-6 text-[clamp(30px,3.4vw,52px)] font-medium leading-[1.12] tracking-[-0.03em] en:text-[clamp(28px,2.8vw,42px)]">
+              {stack.title}
+            </h2>
           </Reveal>
           <Reveal delay={0.14}>
-            <p className="mt-6 max-w-md text-[15px] leading-[1.9] text-paper/60">{stack.lede}</p>
+            <p className="mt-5 max-w-lg text-[14px] leading-[1.85] text-paper/60">{stack.lede}</p>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-2">
+          <Reveal delay={0.2} className="mt-7 flex flex-wrap gap-2">
             {practices.map((p) => {
               const on = practice === p.id;
               return (
                 <button
                   key={p.id}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setPractice(p.id)}
-                  onPointerLeave={(e) => e.pointerType === "mouse" && setPractice(null)}
-                  onClick={() => setPractice((v) => (v === p.id ? null : p.id))}
-                  className={`flex items-center gap-2.5 rounded-full border px-4 py-2 text-[13px] transition-all duration-500 ${
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    setPractice(p.id);
+                    setHeld(true);
+                  }}
+                  onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+                  onClick={() => setPractice(p.id)}
+                  aria-pressed={on}
+                  className={`relative flex items-center gap-2.5 overflow-hidden rounded-full border px-4 py-2 text-[13px] transition-all duration-500 ${
                     on ? "border-gold bg-gold text-ink" : "border-paper/20 text-paper/75 hover:border-paper/40"
                   }`}
                 >
                   <span className={`label text-[10px] ${on ? "text-ink/70" : "text-gold"}`}>{p.index}</span>
                   {p.name}
+                  {on && playing && (
+                    <motion.span
+                      key={practice}
+                      className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-ink/35"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
+                    />
+                  )}
                 </button>
               );
             })}
           </Reveal>
 
-          <ul className="mt-10 border-t border-paper/10">
+          <ul className="mt-7 grid grid-cols-1 border-t border-paper/10 sm:grid-cols-2 sm:gap-x-8">
             {[...stack.layers].reverse().map((l) => {
               const i = stack.layers.indexOf(l);
               const on = lit.has(i);
@@ -76,17 +102,17 @@ export function Stack() {
                   key={l.code}
                   onPointerEnter={() => setHover(i)}
                   onPointerLeave={() => setHover(null)}
-                  className={`grid grid-cols-[44px_1fr] gap-x-4 border-b border-paper/10 py-4 transition-opacity duration-500 ${
-                    anyLit && !on ? "opacity-35" : "opacity-100"
+                  className={`grid grid-cols-[32px_1fr] gap-x-3 border-b border-paper/10 py-3 transition-opacity duration-500 ${
+                    on ? "opacity-100" : "opacity-35"
                   }`}
                 >
                   <span className={`label pt-1 text-[10px] transition-colors ${on ? "text-gold" : "text-paper/40"}`}>{l.code}</span>
                   <div>
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-[17px] font-medium">{l.name}</span>
-                      <span className="label text-[10px] text-paper/40">{l.alt}</span>
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="text-[15px] font-medium">{l.name}</span>
+                      <span className="label text-[9px] text-paper/40">{l.alt}</span>
                     </div>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-paper/55">{l.d}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-paper/55">{l.d}</p>
                   </div>
                 </li>
               );
@@ -94,17 +120,17 @@ export function Stack() {
           </ul>
         </div>
 
-        <div className="col-span-12 flex items-center justify-center lg:col-span-7">
-          <div className="relative h-[460px] w-full max-w-[640px] md:h-[720px]">
+        <div className="col-span-12 flex items-center justify-center lg:col-span-6">
+          <div className="relative h-[420px] w-full max-w-[560px] md:h-[560px]">
             {/* Plates are flat siblings painted in DOM order, each carrying its own
                 perspective, rather than children of one preserve-3d context: iOS
                 WebKit mis-sorts the depth of backdrop-filtered layers in a 3D
                 context and draws L1 over the plates above it. */}
-            <div className="absolute left-1/2 top-[68%] h-0 w-0 md:top-[62%]">
+            <div className="absolute left-1/2 top-[70%] h-0 w-0 md:top-[72%]">
               {stack.layers.map((l, i) => {
                 const on = lit.has(i);
                 return (
-                  <Plate key={l.code} i={i} gap={gap} spin={spin} on={on} dim={anyLit && !on} code={l.code} alt={l.alt} name={l.name} onHover={setHover} />
+                  <Plate key={l.code} i={i} gap={gap} spin={spin} on={on} dim={!on} code={l.code} alt={l.alt} name={l.name} onHover={setHover} />
                 );
               })}
             </div>
@@ -146,7 +172,7 @@ function Plate({
       `translateY(-${VANISH}px) perspective(2400px) translateY(${VANISH}px) ` +
       `rotateX(58deg) rotateZ(${spin.get()}deg) translateZ(${i * gap.get() * 1.6}px)`,
   );
-  const size = "min(64vw, 340px)";
+  const size = "min(60vw, 300px)";
   return (
     <motion.div
       className="absolute"

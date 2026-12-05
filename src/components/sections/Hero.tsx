@@ -1,43 +1,18 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { DuneField } from "@/components/fx/DuneField";
 import { useIntroDone } from "@/components/fx/intro";
 import { CtaButton } from "@/components/fx/Magnetic";
 import { LineReveal, Scramble } from "@/components/fx/Reveal";
+import { ScrollCue } from "@/components/fx/ScrollCue";
+import { useContactCard } from "@/components/contact/ContactCard";
 import { useContent } from "@/content/ContentProvider";
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** e.g. "UTC+08:00", "UTC-05:00", "UTC+05:30" for the visitor's current zone (DST-aware). */
-function utcOffset(d: Date) {
-  const m = -d.getTimezoneOffset();
-  const abs = Math.abs(m);
-  return `UTC${m < 0 ? "-" : "+"}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
-}
-
-function Clock() {
-  const [t, setT] = useState({ zone: "UTC", time: "--:--:--" });
-  useEffect(() => {
-    // Read the time from the same Date as the offset; a cached Intl formatter would pin the zone at mount.
-    const f = () => {
-      const now = new Date();
-      setT({ zone: utcOffset(now), time: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}` });
-    };
-    f();
-    const id = setInterval(f, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <>
-      {t.zone} · <span className="tabular-nums">{t.time}</span>
-    </>
-  );
-}
 
 export function Hero() {
   const { hero, ui } = useContent();
+  const openCard = useContactCard();
   const ref = useRef<HTMLElement>(null);
   const ready = useIntroDone();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -54,28 +29,19 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-deep to-transparent" />
       <div className="hairline-grid pointer-events-none absolute inset-0 opacity-40" />
 
-      <motion.div style={{ opacity: fade }} className="wrap relative z-10 flex min-h-[100svh] flex-col pb-8 pt-24 md:h-full md:min-h-0 md:pt-32">
+      <motion.div style={{ opacity: fade }} className="wrap relative z-10 flex min-h-[100svh] flex-col pb-28 pt-24 md:h-full md:min-h-0 md:pb-20 md:pt-32 xl:pb-8">
         <div className="label flex items-start justify-between text-paper/45">
           <div className="space-y-1.5">
             <div>
-              <Scramble text="SS—001 / ENTERPRISE AI ENGINEERING" play={ready} />
+              <Scramble text="SANDSEND · SHANGHAI" play={ready} />
             </div>
             <div className="text-gold/80">
               <Scramble text={hero.eyebrow.toUpperCase()} play={ready} delay={0.25} />
             </div>
           </div>
-          <div className="hidden space-y-1.5 text-right md:block">
-            <div>
-              <Clock />
-            </div>
-            <div className="flex items-center justify-end gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_2px_rgba(194,162,107,.6)]" />
-              Systems nominal
-            </div>
-          </div>
         </div>
 
-        <div className="mt-auto grid grid-cols-12 items-end gap-y-8 pt-12 md:gap-y-10">
+        <div className="my-auto grid grid-cols-12 items-end gap-y-8 pt-10 md:mb-0 md:mt-auto md:gap-y-10 md:pt-12">
           <motion.h1 style={{ y: yTitle }} className="h-hero col-span-12 lg:col-span-8">
             <LineReveal
               play={ready}
@@ -108,7 +74,7 @@ export function Hero() {
           >
             <p className="text-pretty max-w-md text-[15px] leading-[1.9] text-paper/70 md:text-base">{hero.lede}</p>
             <div className="mt-7 flex flex-wrap items-center gap-4 md:mt-8">
-              <CtaButton href="#contact" cursor="Begin">
+              <CtaButton onClick={openCard} cursor="Begin">
                 {ui.cta}
               </CtaButton>
               <a href="#practices" className="group label flex items-center gap-3 px-2 text-paper/60 transition-colors hover:text-paper">
@@ -137,13 +103,18 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="label absolute bottom-8 right-[var(--gutter)] z-10 hidden items-center gap-3 text-paper/40 xl:flex">
-        Scroll
-        <span className="relative h-10 w-px overflow-hidden bg-paper/15">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_ease-in-out_infinite] bg-gold" />
-        </span>
-      </div>
-      <style>{`@keyframes scrollcue{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}`}</style>
+      <motion.div
+        style={{ opacity: fade }}
+        className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-10 -translate-x-1/2 xl:bottom-8 xl:left-auto xl:right-[var(--gutter)] xl:translate-x-0"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
+          transition={{ delay: 1.6, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <ScrollCue href="#sectors" label="Scroll" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

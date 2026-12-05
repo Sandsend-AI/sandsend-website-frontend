@@ -3,11 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { useContactCard } from "@/components/contact/ContactCard";
 import { useContent } from "@/content/ContentProvider";
 import { rememberLocale } from "@/content/locale";
 
 export function Header() {
   const t = useContent();
+  const openCard = useContactCard();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -107,8 +109,9 @@ export function Header() {
             >
               {t.ui.lang.label}
             </a>
-            <a
-              href="#contact"
+            <button
+              type="button"
+              onClick={openCard}
               className={`hidden h-10 items-center gap-3 whitespace-nowrap rounded-full border px-5 text-[13px] transition-colors duration-500 hover:bg-gold hover:text-ink md:inline-flex ${
                 light ? "border-ink/25 text-ink" : "border-gold/50 text-gold"
               }`}
@@ -118,7 +121,7 @@ export function Header() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
               </span>
               {t.ui.cta}
-            </a>
+            </button>
             <button
               onClick={() => setOpen((o) => !o)}
               className={`flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border lg:hidden ${
@@ -160,9 +163,16 @@ export function Header() {
                 </motion.li>
               ))}
             </ul>
-            <a href="#contact" onClick={() => setOpen(false)} className="mt-10 inline-flex h-14 shrink-0 items-center justify-center rounded-full bg-gold text-ink">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openCard();
+              }}
+              className="mt-10 inline-flex h-14 shrink-0 items-center justify-center rounded-full bg-gold text-ink"
+            >
               {t.ui.cta}
-            </a>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

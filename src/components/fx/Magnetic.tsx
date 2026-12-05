@@ -39,11 +39,13 @@ export function Magnetic({
 
 export function CtaButton({
   href,
+  onClick,
   children,
   tone = "gold",
   cursor,
 }: {
-  href: string;
+  href?: string;
+  onClick?: () => void;
   children: ReactNode;
   tone?: "gold" | "ghost" | "ink";
   cursor?: string;
@@ -54,10 +56,11 @@ export function CtaButton({
     ink: "bg-ink text-paper",
   }[tone];
   const fill = tone === "gold" ? "bg-paper" : tone === "ink" ? "bg-gold" : "bg-gold";
+  const Tag = href ? "a" : "button";
   return (
     <Magnetic>
-      <a
-        href={href}
+      <Tag
+        {...(href ? { href } : { type: "button" as const, onClick })}
         data-cursor={cursor}
         className={`group relative inline-flex h-14 items-center gap-4 overflow-hidden rounded-full pl-7 pr-2 text-[15px] font-medium tracking-wide ${styles}`}
       >
@@ -74,7 +77,7 @@ export function CtaButton({
             <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
           </svg>
         </span>
-      </a>
+      </Tag>
     </Magnetic>
   );
 }

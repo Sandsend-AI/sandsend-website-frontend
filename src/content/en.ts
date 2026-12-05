@@ -19,6 +19,9 @@ export const en: Content = {
 
   ui: {
     cta: "Book a diagnostic",
+    mailSubject: "Use-case diagnostic request",
+    mailBody: "Company:\nIndustry:\nName / title:\nBusiness problem to discuss:\n",
+    card: { aria: "Haven's business card", save: "Save contact", mail: "Send email", close: "Close", qr: "Haven's WeChat QR code" },
     homeLabel: "Sandsend home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -26,11 +29,10 @@ export const en: Content = {
   },
 
   nav: [
+    { href: "#sectors", label: "Sectors", alt: "行业" },
     { href: "#practices", label: "Practices", alt: "业务" },
     { href: "#stack", label: "Stack", alt: "体系" },
-    { href: "#engagement", label: "Engagement", alt: "合作" },
-    { href: "#trust", label: "Trust", alt: "安全" },
-    { href: "#sectors", label: "Sectors", alt: "行业" },
+    { href: "#contact", label: "Contact", alt: "联系我们" },
   ],
 
   hero: {
@@ -47,21 +49,17 @@ export const en: Content = {
     ],
   },
 
-  manifesto: {
-    label: "Thesis",
-    statement: "We don't sell software.\nWe deliver one specific business problem, actually solved.",
-    points: [
-      { k: "01", t: "Find the use case worth money", d: "Start from the three most expensive wrong decisions you make every day, put a price on the pain, then decide whether to build." },
-      { k: "02", t: "Ship a working system on real data", d: "No slideware. With your data and your processes, we build something with visible results in weeks." },
-      { k: "03", t: "Then talk platform and scale", d: "Once one use case runs and the numbers hold up, we replicate it across more departments, plants and business lines." },
-    ],
-  },
-
   practicesIntro: {
     label: "Practices · 三大业务",
     titleLines: ["From strategy to models,", "one team, end to end"],
-    lede: "Forward deployed engineering decides what to build and how it lands; agent systems let AI actually execute; model engineering turns capability into assets the enterprise owns. Engage any one on its own, or combine all three into a complete AI transformation.",
+    lede: "Engage any one on its own, or all three together. Whichever you start with, we work in three phases and prove value at low cost first.",
     deliverables: "Deliverables",
+    phasesLabel: "Engagement · 合作节奏",
+    phases: [
+      { k: "01", name: "Validation", dur: "4–8 weeks", d: "A working prototype on real data, with ROI worked out" },
+      { k: "02", name: "Production", dur: "3–6 months", d: "Woven into daily operations, tied to KPIs" },
+      { k: "03", name: "Expansion", dur: "Annual", d: "Replicated across departments, sites and lines" },
+    ],
   },
 
   practices: [
@@ -72,14 +70,8 @@ export const en: Content = {
       name: "Forward Deployed Engineering",
       scope: "Enterprise AI transformation",
       lead: "Engineers on site — not a strategy deck.",
-      body: "Our forward deployed engineers (FDEs) act as engineer, product manager and solutions architect at once, working side by side with your business and technology leads. We find the decisions that genuinely lose money every year, connect data across ERP, MES, WMS, CRM and other systems, build a business object model AI can understand, then embed AI into everyday workflows.",
-      deliverables: [
-        "AI maturity and value-case assessment",
-        "Use-case map and ROI model",
-        "Data integration and business object modeling (Ontology)",
-        "AI decision workflows embedded in daily operations",
-        "Enablement and path-to-production roadmap",
-      ],
+      body: "Our forward deployed engineers (FDEs) work as engineer, product manager and architect at once: find the decisions that lose the most money, connect data across ERP, MES, WMS and more, and embed AI into daily workflows.",
+      deliverables: ["Value-case assessment and ROI model", "Data integration and business object modeling", "AI workflows embedded in daily operations"],
       tags: ["On-site delivery", "Business × tech in one team", "No middle layer"],
       layers: [0, 1, 2, 3, 4, 5],
     },
@@ -90,14 +82,8 @@ export const en: Content = {
       name: "Agent Systems",
       scope: "Lightweight AI agent development",
       lead: "Not chatbots — digital workers that read data, judge, call tools and act.",
-      body: "We build enterprise-grade agents fast on a lightweight architecture: understand the task, read the data, make a judgment, call tools, take action, observe the result, and judge again. We reuse your existing systems and permission model instead of starting over; every conclusion carries its evidence, and every critical action is approved by a person.",
-      deliverables: [
-        "Business agents and multi-agent orchestration",
-        "Enterprise knowledge base and retrieval augmentation (RAG)",
-        "Tool calling and integration: API · database · RPA",
-        "Human-in-the-loop approvals and audit logs",
-        "Evaluation framework and continuous iteration",
-      ],
+      body: "A lightweight architecture that reuses your existing systems and permissions, live in weeks. Every conclusion carries its evidence; every critical action is approved by a person.",
+      deliverables: ["Business agents and multi-agent orchestration", "Enterprise knowledge base and RAG", "Tool calling: API · database · RPA"],
       tags: ["Delivered in weeks", "Lightweight deployment", "Explainable"],
       layers: [3, 4, 5],
     },
@@ -108,14 +94,8 @@ export const en: Content = {
       name: "Model Engineering",
       scope: "Deployment · fine-tuning · training data",
       lead: "Turn models into assets your company owns.",
-      body: "We deploy open-weight LLMs and inference services in your data center or dedicated cloud, fine-tune and preference-align them on your business data, and build a training-data pipeline from collection, cleaning and labeling to synthesis and evaluation. Model weights, datasets and evaluation baselines all stay in your hands.",
-      deliverables: [
-        "Private deployment and inference optimization: vLLM · quantization · multi-GPU scheduling",
-        "Model gateway, quotas and access control",
-        "Domain fine-tuning: SFT · LoRA · DPO",
-        "Training data governance: collection · cleaning · labeling · synthesis",
-        "Evaluation benchmarks and go-live acceptance",
-      ],
+      body: "We deploy open-weight LLMs in your data center or dedicated cloud, fine-tune them on your business data, and build the training-data pipeline.",
+      deliverables: ["Private deployment — data stays in-house", "Domain fine-tuning and training data governance", "Access control and full audit trail"],
       tags: ["Data stays in-house", "Fully under your control", "Measurable cost"],
       layers: [0, 2],
     },
@@ -135,9 +115,9 @@ export const en: Content = {
   },
 
   stack: {
-    label: "Operating Stack",
+    label: "Operating Stack · 技术体系",
     title: "One enterprise AI stack that turns data into action",
-    lede: "The three practices aren't isolated products — they are facets of the same stack. Hover or tap a practice to see the layers it covers.",
+    lede: "The three practices aren't isolated products — they are facets of the same stack.",
     layers: [
       { code: "L1", alt: "数据接入", name: "Data", d: "Read-only connections to ERP, MES, WMS, SRM, CRM and your data warehouse. Existing systems stay untouched." },
       { code: "L2", alt: "业务对象模型", name: "Ontology", d: "Orders, suppliers, inventory and equipment, abstracted into objects and relationships AI can understand." },
@@ -148,82 +128,10 @@ export const en: Content = {
     ],
   },
 
-  control: {
-    label: "Live Scenario",
-    title: "AI that doesn't just answer — it makes things happen",
-    lede: "Take supply-chain line-stoppage risk. The system links supplier, procurement, logistics, inventory and production-plan data to spot risk early, simulate the impact, propose a response and, once a person approves, create the task directly.",
-    disclaimer: "Illustrative scenario · demo data, not a real customer",
-    metrics: [
-      { label: "Supplier risks", value: 23 },
-      { label: "High-risk suppliers", value: 7 },
-      { label: "SKUs at risk", value: 14 },
-      { label: "7-day line-stop risks", value: 3 },
-    ],
-    chart: "Risk index · last 30 days",
-    threshold: "— — Alert threshold",
-    grid: "Supplier matrix · 48",
-    done: "Loop closed · fully logged and auditable",
-    log: [
-      { t: "09:12:04", tag: "DETECT", text: "Supplier A · late delivery (3rd in 30 days)" },
-      { t: "09:12:05", tag: "LINK", text: "2 linked logistics exceptions · critical stock cover 4.2 days" },
-      { t: "09:12:07", tag: "INFER", text: "7-day demand up 18% in production plan → Line 2 at risk" },
-      { t: "09:12:09", tag: "PLAN", text: "Switch to Supplier B · est. loss avoided ¥8.3M" },
-      { t: "09:12:09", tag: "CITE", text: "Evidence: PO-4471 · ASN-0932 · stock snapshot #2210 · rule R-17" },
-      { t: "09:14:31", tag: "HUMAN", text: "Approved by procurement manager" },
-      { t: "09:14:32", tag: "ACT", text: "Purchase task PO-2026-1187 created · written back to SRM" },
-    ],
-  },
-
-  engagement: {
-    label: "Engagement",
-    title: "Start small, fast and real. Then go big.",
-    lede: "Every phase has a clear output and clear criteria for moving on. Acceptance isn't the system going live — it's the business actually running on it. That one we're willing to put in the contract.",
-    phases: [
-      {
-        k: "01",
-        alt: "场景验证",
-        name: "Validation",
-        dur: "1–8 weeks",
-        d: "Build something that genuinely runs, on your real data.",
-        items: ["Data diagnostics and process mapping", "Business object modeling", "Agent prototype and workflow", "ROI model and production roadmap"],
-      },
-      {
-        k: "02",
-        alt: "生产部署",
-        name: "Production",
-        dur: "3–6 months",
-        d: "Woven into daily operations and tied to performance metrics.",
-        items: ["Production system and integrations", "Permissions, audit and security", "Model deployment and ongoing evaluation", "Training and operations handover"],
-      },
-      {
-        k: "03",
-        alt: "平台扩展",
-        name: "Expansion",
-        dur: "Annual",
-        d: "Replicate proven capabilities across more departments and sites.",
-        items: ["More use cases and business lines", "Group-wide platform and model gateway", "Continuous iteration and co-building", "Annual framework agreement"],
-      },
-    ],
-  },
-
-  trust: {
-    label: "Trust",
-    title: "What large enterprises fear most\nis AI seeing data it shouldn't",
-    lede: "That's why security, permissions and audit aren't add-ons — they're part of the system.",
-    items: [
-      { k: "Private deployment", d: "Delivered in your data center or dedicated cloud. Data never leaves your network." },
-      { k: "Read-only access", d: "No changes to existing systems; permissions follow your SSO and accounts." },
-      { k: "Traceable conclusions", d: "Every judgment points to specific documents, records and rules." },
-      { k: "Human in the loop", d: "AI proposes judgments and recommendations; critical actions run only after human approval." },
-      { k: "Full audit trail", d: "Every query, inference and action is logged — replayable and accountable." },
-      { k: "You own the assets", d: "Models, datasets, methods and documentation are all handed over to you." },
-    ],
-  },
-
   sectors: {
-    label: "Sectors",
-    title: "Deep in only a few industries",
-    lede: "The more focused the industries, the more our methods, data models and experience compound. We prioritize large enterprises with many systems, scattered data, and critical decisions still run on experience and spreadsheets.",
+    label: "Sectors · 服务行业",
+    title: "Industries we go deep in",
+    lede: "The more focused the industries, the more our methods, data models and experience compound. It works especially well for enterprises with many business systems and distributed data that want to make faster, better-informed decisions.",
     cases: "Typical use cases",
     list: [
       {
@@ -254,13 +162,10 @@ export const en: Content = {
   },
 
   closing: {
-    label: "Begin",
-    questionLines: ["What are the three", "costliest wrong calls"],
-    questionAccent: "your company makes daily?",
-    lede: "Book a 30-minute use-case diagnostic. No slide decks, no rush to quote — we listen to where you are today, then tell you which problem is worth solving with AI.",
-    cta: "Book a diagnostic",
-    mailSubject: "Use-case diagnostic request",
-    mailBody: "Company:\nIndustry:\nName / title:\nBusiness problem to discuss:\n",
+    label: "Contact · 联系我们",
+    titleLines: ["Business problems?"],
+    titleAccent: "Let's talk.",
+    lede: "We begin by assessing your business processes and data foundation, then jointly identify where AI applies and the investment it requires.",
   },
 
   footer: {
