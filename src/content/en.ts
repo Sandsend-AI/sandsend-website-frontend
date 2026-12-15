@@ -11,8 +11,8 @@ export const en: Content = {
     template: "%s · Sandsend",
     ogTitle: "Sandsend · Where the sands end, AI lands.",
     description:
-      "Sandsend is a Shanghai-based enterprise AI engineering company. We drive AI transformation through forward deployed engineering, build AI agent systems on a lightweight architecture, and deploy, fine-tune and curate training data for private enterprise models.",
-    keywords: ["enterprise AI", "AI transformation", "forward deployed engineering", "FDE", "AI agents", "private deployment", "fine-tuning", "training data", "Sandsend"],
+      "Sandsend is a Shanghai-based enterprise AI engineering company. We drive AI transformation through forward deployed engineering, build AI agent systems on a lightweight architecture, deploy, fine-tune and curate training data for private enterprise models, and build on-device small models and real-time voice interaction for robots and smart devices.",
+    keywords: ["enterprise AI", "AI transformation", "forward deployed engineering", "FDE", "AI agents", "private deployment", "fine-tuning", "training data", "edge AI", "on-device models", "robotics", "embodied AI", "Sandsend"],
   },
 
   brand: { name: "Sandsend", alt: "沙尘彼岸" },
@@ -108,9 +108,10 @@ export const en: Content = {
       name: "Model Engineering",
       scope: "Deployment · fine-tuning · training data",
       lead: "Turn models into assets your company owns.",
-      body: "We deploy open-weight LLMs and inference services in your data center or dedicated cloud, fine-tune and preference-align them on your business data, and build a training-data pipeline from collection, cleaning and labeling to synthesis and evaluation. Model weights, datasets and evaluation baselines all stay in your hands.",
+      body: "We deploy open-weight LLMs and inference services in your data center or dedicated cloud, compress small models to run offline on the limited compute inside robots and smart devices, fine-tune and preference-align them on your business data, and build a training-data pipeline from collection, cleaning and labeling to synthesis and evaluation. Model weights, datasets and evaluation baselines all stay in your hands.",
       deliverables: [
         "Private deployment and inference optimization: vLLM · quantization · multi-GPU scheduling",
+        "On-device deployment: distillation · quantization · chip adaptation",
         "Model gateway, quotas and access control",
         "Domain fine-tuning: SFT · LoRA · DPO",
         "Training data governance: collection · cleaning · labeling · synthesis",
@@ -141,7 +142,7 @@ export const en: Content = {
     layers: [
       { code: "L1", alt: "数据接入", name: "Data", d: "Read-only connections to ERP, MES, WMS, SRM, CRM and your data warehouse. Existing systems stay untouched." },
       { code: "L2", alt: "业务对象模型", name: "Ontology", d: "Orders, suppliers, inventory and equipment, abstracted into objects and relationships AI can understand." },
-      { code: "L3", alt: "模型层", name: "Models", d: "Privately deployed LLMs and domain fine-tuned models, routed and metered through one model gateway." },
+      { code: "L3", alt: "模型层", name: "Models", d: "Privately deployed LLMs and domain fine-tuned models, routed and metered through one model gateway; small models run on the device itself." },
       { code: "L4", alt: "智能体", name: "Agents", d: "Reason over business objects, call tools, and produce recommendations backed by evidence." },
       { code: "L5", alt: "业务工作流", name: "Workflow", d: "Judgments embedded in approval and execution flows, with a human always in the loop." },
       { code: "L6", alt: "执行与结果", name: "Action", d: "Write back to business systems, create tasks, trigger actions — ultimately measured in ROI." },
@@ -223,7 +224,7 @@ export const en: Content = {
   sectors: {
     label: "Sectors",
     title: "Deep in only a few industries",
-    lede: "The more focused the industries, the more our methods, data models and experience compound. We prioritize large enterprises with many systems, scattered data, and critical decisions still run on experience and spreadsheets.",
+    lede: "The more focused the industries, the more our methods, data models and experience compound. We prioritize large enterprises with many systems, scattered data, and critical decisions still run on experience and spreadsheets — and robotics and hardware companies putting AI into the device, with on-device small models and real-time interaction.",
     cases: "Typical use cases",
     list: [
       {
@@ -249,6 +250,12 @@ export const en: Content = {
         name: "Financial Services",
         sub: "Banking · Insurance · Securities · Consumer finance",
         cases: ["Risk and compliance review", "Research and report assistance", "Operations process automation", "Private model foundation"],
+      },
+      {
+        alt: "机器人与智能硬件",
+        name: "Robotics & Smart Devices",
+        sub: "Companion · care · mobility robots · Wearables · Eldercare & medical devices",
+        cases: ["On-device small models, offline", "ECG and vital-sign monitoring", "Full-duplex real-time voice", "Reading expression, tone and gesture"],
       },
     ],
   },
